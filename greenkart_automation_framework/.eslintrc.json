@@ -1,0 +1,23 @@
+{
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": { "project": "./tsconfig.json" },
+  "plugins": ["@typescript-eslint", "playwright"],
+  "extends": [
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended",
+    "plugin:playwright/recommended"
+  ],
+  "rules": {
+    "@typescript-eslint/no-explicit-any":       "error",
+    "@typescript-eslint/explicit-function-return-type": "warn",
+    "@typescript-eslint/no-floating-promises":  "error",
+    "@typescript-eslint/await-thenable":        "error",
+    "playwright/no-wait-for-timeout":           "warn",
+    "playwright/prefer-web-first-assertions":   "error",
+    "no-console":                               "warn"
+  },
+  "env": {
+    "node":   true,
+    "es2022": true
+  }
+}

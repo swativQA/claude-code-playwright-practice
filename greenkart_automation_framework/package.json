@@ -1,0 +1,38 @@
+{
+  "name": "greenkart-playwright-ts",
+  "version": "1.0.0",
+  "description": "Playwright TypeScript automation suite for GreenKart vegetable e-commerce site",
+  "scripts": {
+    "test:smoke":      "npx playwright test --project=smoke-chromium",
+    "test:regression": "npx playwright test --project=chromium --project=firefox --project=webkit",
+    "test:chromium":   "npx playwright test --project=chromium",
+    "test:firefox":    "npx playwright test --project=firefox",
+    "test:webkit":     "npx playwright test --project=webkit",
+    "test:feature":    "npx playwright test --grep",
+    "report:html":     "npx playwright show-report",
+    "report:allure":   "allure serve allure-results",
+    "lint":            "eslint . --ext .ts",
+    "lint:fix":        "eslint . --ext .ts --fix",
+    "typecheck":       "tsc --noEmit",
+    "prepare":         "husky install"
+  },
+  "devDependencies": {
+    "@playwright/test":                 "^1.44.0",
+    "typescript":                       "^5.4.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser":        "^7.0.0",
+    "eslint":                           "^8.57.0",
+    "eslint-plugin-playwright":         "^1.6.0",
+    "allure-playwright":                "^3.0.0",
+    "allure-commandline":               "^2.29.0",
+    "husky":                            "^9.0.0",
+    "lint-staged":                      "^15.0.0",
+    "dotenv":                           "^16.0.0"
+  },
+  "lint-staged": {
+    "*.ts": [
+      "eslint --fix",
+      "tsc --noEmit --skipLibCheck"
+    ]
+  }
+}
